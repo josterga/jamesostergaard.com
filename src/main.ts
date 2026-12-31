@@ -62,6 +62,39 @@ function packetThumb(): string {
   </svg>`;
 }
 
+function starsThumb(): string {
+  const field: string[] = [];
+  for (let i = 0; i < 48; i++) {
+    const x = ((i * 37) % 128) + 2 + (i % 3);
+    const y = ((i * 53) % 88) + 2;
+    const r = (0.35 + (i % 4) * 0.15).toFixed(2);
+    const opacity = (0.25 + ((i * 7) % 5) * 0.1).toFixed(2);
+    field.push(`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" style="opacity:${opacity}" />`);
+  }
+  const figures = [
+    [[22, 30], [36, 24], [50, 32], [46, 46]],
+    [[84, 60], [98, 54], [112, 64], [104, 76], [90, 74]],
+  ];
+  const lines = figures.map(pts =>
+    `<polyline points="${pts.map(p => p.join(',')).join(' ')}" fill="none" stroke="#5b8cff" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.85" />`
+  );
+  const nodes = figures.flat().map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.3" fill="#fff" />`);
+  return `<svg viewBox="0 0 132 92" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="stars-sky" cx="35%" cy="25%" r="85%">
+        <stop offset="0" stop-color="#1a2440" />
+        <stop offset="1" stop-color="#05070f" />
+      </radialGradient>
+    </defs>
+    <rect width="132" height="92" fill="url(#stars-sky)" />
+    ${field.join('\n    ')}
+    ${lines.join('\n    ')}
+    ${nodes.join('\n    ')}
+    <circle cx="68" cy="44" r="5" fill="#ffd98a" style="opacity:0.18" />
+    <circle cx="68" cy="44" r="2.2" fill="#ffe7b0" />
+  </svg>`;
+}
+
 function hatchThumb(): string {
   return `<svg viewBox="0 0 132 92" xmlns="http://www.w3.org/2000/svg" style="background:var(--bg-sunk)">
     <defs>
@@ -76,6 +109,7 @@ function hatchThumb(): string {
 const THUMBS: Record<string, string> = {
   emanant: emanantThumb(),
   dispatch: '<img src="/dispatch.png" alt="Dispatch — agent list view" />',
+  stars: starsThumb(),
   packet: packetThumb(),
 };
 

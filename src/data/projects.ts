@@ -184,6 +184,14 @@ export const PROJECTS: ProjectData[] = [
     },
   },
   {
+    id: 'stars',
+    title: 'Stars from Here',
+    tag: 'Daily puzzle game',
+    desc: 'A daily browser game that answers one question: what stars can I see from here? Each night starts from a planet or bright star in your real evening sky, with three constellations around it to find. Runs entirely on your device.',
+    meta: ['Web', 'Astronomy'],
+    href: 'https://starsfromhere.com',
+  },
+  {
     id: 'packet',
     title: 'Packet Pressure',
     tag: 'Card game',
