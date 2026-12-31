@@ -63,22 +63,7 @@ function packetThumb(): string {
 }
 
 function starsThumb(): string {
-  const field: string[] = [];
-  for (let i = 0; i < 48; i++) {
-    const x = ((i * 37) % 128) + 2 + (i % 3);
-    const y = ((i * 53) % 88) + 2;
-    const r = (0.35 + (i % 4) * 0.15).toFixed(2);
-    const opacity = (0.25 + ((i * 7) % 5) * 0.1).toFixed(2);
-    field.push(`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" style="opacity:${opacity}" />`);
-  }
-  const figures = [
-    [[22, 30], [36, 24], [50, 32], [46, 46]],
-    [[84, 60], [98, 54], [112, 64], [104, 76], [90, 74]],
-  ];
-  const lines = figures.map(pts =>
-    `<polyline points="${pts.map(p => p.join(',')).join(' ')}" fill="none" stroke="#5b8cff" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.85" />`
-  );
-  const nodes = figures.flat().map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.3" fill="#fff" />`);
+  // Artwork from the Stars from Here app icon, centered on a full-bleed sky.
   return `<svg viewBox="0 0 132 92" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <radialGradient id="stars-sky" cx="35%" cy="25%" r="85%">
@@ -87,11 +72,19 @@ function starsThumb(): string {
       </radialGradient>
     </defs>
     <rect width="132" height="92" fill="url(#stars-sky)" />
-    ${field.join('\n    ')}
-    ${lines.join('\n    ')}
-    ${nodes.join('\n    ')}
-    <circle cx="68" cy="44" r="5" fill="#ffd98a" style="opacity:0.18" />
-    <circle cx="68" cy="44" r="2.2" fill="#ffe7b0" />
+    <svg x="20" y="0" width="92" height="92" viewBox="0 0 100 100">
+      <g fill="none" stroke="#5b8cff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="38,16 50,22 62,15 58,28" />
+        <polyline points="16,58 26,66 20,78 32,82" />
+        <polyline points="70,58 82,54 86,68 76,76" />
+      </g>
+      <g fill="#e8ecf4">
+        <circle cx="38" cy="16" r="2.8" /><circle cx="50" cy="22" r="4.2" /><circle cx="62" cy="15" r="2.8" /><circle cx="58" cy="28" r="2.8" />
+        <circle cx="16" cy="58" r="2.8" /><circle cx="26" cy="66" r="4.2" /><circle cx="20" cy="78" r="2.8" /><circle cx="32" cy="82" r="2.8" />
+        <circle cx="70" cy="58" r="2.8" /><circle cx="82" cy="54" r="4.2" /><circle cx="86" cy="68" r="2.8" /><circle cx="76" cy="76" r="2.8" />
+      </g>
+      <path d="M50 37Q50 52 65 52Q50 52 50 67Q50 52 35 52Q50 52 50 37Z" fill="#ffd479" />
+    </svg>
   </svg>`;
 }
 
