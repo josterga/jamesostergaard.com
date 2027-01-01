@@ -261,8 +261,8 @@ const html = `
       <p class="kicker" data-reveal>Portfolio · ${year}</p>
       <h1 data-reveal>James<br />Ostergaard</h1>
       <p class="statement" data-reveal>
-        I'm a generalist. At work I build AI infrastructure. Outside of work I look for what technology
-        passes over: <em>the reachable but unmapped</em>, <span class="quiet">the relevant but unranked.</span>
+        By day I'm a technical support engineer building AI tooling. The rest of the time I make everyday
+        life <em>a little more legible,</em> <span class="quiet">and a little more meaningful.</span>
       </p>
     </section>
 
